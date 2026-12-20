@@ -45,4 +45,9 @@ PY
 )
 mv "$WORK/out.zip" "$ROOT/dist/QZ-Infinite-Drone-Ammo.zip"
 rm -rf "$WORK"
-echo "Built dist/QZ-Infinite-Drone-Ammo.zip (mod $VERSION, UE4SS $UE4SS_VERSION)"
+
+# Copy into release/, which the SteamOS updater downloads from.
+mkdir -p "$ROOT/release"
+cp "$ROOT/dist/QZ-Infinite-Drone-Ammo.zip" "$ROOT/release/QZ-Infinite-Drone-Ammo.zip"
+printf '%s\n' "$VERSION" > "$ROOT/release/VERSION"
+echo "Built release/QZ-Infinite-Drone-Ammo.zip (mod $VERSION, UE4SS $UE4SS_VERSION)"

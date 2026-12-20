@@ -31,7 +31,7 @@ Other options: `--force` reinstalls, `--zip FILE` installs from a zip you alread
 
 ## Install on Windows
 
-Download `QZ-Infinite-Drone-Ammo.zip` from the [latest release](../../releases/latest), then copy `dwmapi.dll` and the `ue4ss` folder into:
+Download [`release/QZ-Infinite-Drone-Ammo.zip`](release/QZ-Infinite-Drone-Ammo.zip) (click **Download raw file**), then copy `dwmapi.dll` and the `ue4ss` folder into:
 
 ```
 ...\steamapps\common\Quarantine Zone The Last Check\QZSim\Binaries\Win64\
@@ -41,7 +41,7 @@ Download `QZ-Infinite-Drone-Ammo.zip` from the [latest release](../../releases/l
 
 1. If the game crashes at launch, rename `dwmapi.dll` in the Win64 folder to play without the mod.
 2. Fix the mod on the PC (usually a newer UE4SS in `UE4SS_VERSION`, or new weapon names in `mod/InfiniteDroneAmmo/Scripts/main.lua`).
-3. Raise the number in `VERSION`, run `scripts/build-release.sh`, and publish a release with `dist/QZ-Infinite-Drone-Ammo.zip` attached.
+3. Raise the number in `VERSION`, run `scripts/build-release.sh`, and commit the updated `release/` folder. (A GitHub release with the zip attached also works; the updater prefers one if it exists.)
 4. On the Legion Go S, run the updater shortcut.
 
 ## Repository layout
@@ -52,6 +52,7 @@ Download `QZ-Infinite-Drone-Ammo.zip` from the [latest release](../../releases/l
 | `mod/mods.txt`, `mod/UE4SS-settings.ini` | UE4SS configuration |
 | `steamos/qz-drone-ammo-updater.sh` | SteamOS installer and updater |
 | `scripts/build-release.sh` | Builds the release zip |
+| `release/` | The current zip and its version, which the updater downloads |
 | `VERSION`, `UE4SS_VERSION` | Mod version and the UE4SS release it is built on |
 
 UE4SS is MIT-licensed; its license is included in every release zip.

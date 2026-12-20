@@ -81,16 +81,27 @@ PY
 
 # ------------------------------------------------------------------ download
 latest_release() {
-    # Prints: <tag>\t<zip download url>
+    # Prints: <version>\t<zip download url>
+    # Uses a GitHub release if one exists, otherwise the zip kept in the
+    # repository's release/ folder.
     local api="https://api.github.com/repos/$REPO/releases/latest"
-    curl -fsSL -H "Accept: application/vnd.github+json" "$api" | python3 -c '
+    local raw="https://raw.githubusercontent.com/$REPO/main/release"
+    local json
+    if json="$(curl -fsSL -H "Accept: application/vnd.github+json" "$api" 2>/dev/null)" &&
+       printf '%s' "$json" | python3 -c '
 import json, sys
 r = json.load(sys.stdin)
 zips = [a["browser_download_url"] for a in r.get("assets", []) if a["name"].endswith(".zip")]
 if not zips:
-    sys.exit("no zip asset in the latest release")
+    sys.exit(1)
 print(r["tag_name"] + "\t" + zips[0])
-'
+'; then
+        return 0
+    fi
+    local ver
+    ver="$(curl -fsSL "$raw/VERSION" | tr -d '[:space:]')" || return 1
+    [ -n "$ver" ] || return 1
+    printf 'v%s\t%s\n' "$ver" "$raw/QZ-Infinite-Drone-Ammo.zip"
 }
 
 # ------------------------------------------------------------------- install
